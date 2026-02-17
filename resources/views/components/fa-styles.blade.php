@@ -1,206 +1,26 @@
-{{-- <link defer media="print" onload="this.media='all'" rel="stylesheet" href="{{ config('font-awesome-blade.cdn.fontawesome') }}">
-<noscript>
-    <link rel="stylesheet" href="{{ config('font-awesome-blade.cdn.fontawesome') }}">
-</noscript> --}}
+@php
+    $allowed = config('font-awesome-blade-user.allowed_styles', []);
+    $cdn = config('font-awesome-blade.cdn', []);
+    $baseKeys = config('font-awesome-blade.cdn_base', ['fontawesome']);
+    $byStyle = config('font-awesome-blade.cdn_by_style', []);
 
+    $keys = $baseKeys;
 
-<link rel="stylesheet" data-purpose="Layout StyleSheet" title="Web Awesome"
-    href="/css/app-wa-135413e7e971cbbc6a8e7c692190280c.css?vsn=d">
+    foreach ($allowed as $style) {
+        foreach (($byStyle[$style] ?? []) as $k) {
+            $keys[] = $k;
+        }
+    }
 
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/fontawesome.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/fontawesome.css">
-</noscript>
+    $keys = array_values(array_unique($keys));
+@endphp
 
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/whiteboard-semibold.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/whiteboard-semibold.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/utility-fill-semibold.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/utility-fill-semibold.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/utility-duo-semibold.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/utility-duo-semibold.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/utility-semibold.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/utility-semibold.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/thumbprint-light.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/thumbprint-light.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/slab-press-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/slab-press-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/slab-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/slab-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-thin.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-thin.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-solid.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-solid.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-light.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-duotone-light.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-thin.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-thin.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-solid.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-solid.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-light.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/sharp-light.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/notdog-duo-solid.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/notdog-duo-solid.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/notdog-solid.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/notdog-solid.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/jelly-fill-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/jelly-fill-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/jelly-duo-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/jelly-duo-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/jelly-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/jelly-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/graphite-thin.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/graphite-thin.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/etch-solid.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/etch-solid.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone-thin.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone-thin.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone-regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone-light.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/duotone-light.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/thin.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/thin.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/solid.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/solid.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/regular.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/light.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/light.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/brands.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/brands.css">
-</noscript>
-
-<link defer media="print" onload="this.media='all'" rel="stylesheet"
-    href="https://site-assets.fontawesome.com/releases/v7.2.0/css/chisel-regular.css">
-<noscript>
-    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v7.2.0/css/chisel-regular.css">
-</noscript>
+@foreach ($keys as $key)
+    @php $href = $cdn[$key] ?? null; @endphp
+    @if (is_string($href) && $href !== '')
+        <link rel="stylesheet" media="print" onload="this.media='all'" href="{{ $href }}">
+        <noscript>
+            <link rel="stylesheet" href="{{ $href }}">
+        </noscript>
+    @endif
+@endforeach

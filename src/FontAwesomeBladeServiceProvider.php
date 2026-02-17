@@ -2,6 +2,7 @@
 
 namespace Enuenan\FontAwesomeBlade;
 
+use Enuenan\FontAwesomeBlade\Commands\DownloadFontAwesomeSvgs;
 use Enuenan\FontAwesomeBlade\Components\Fa;
 use Enuenan\FontAwesomeBlade\Http\Middleware\InjectFontAwesome;
 use Illuminate\Contracts\Http\Kernel;
@@ -26,14 +27,14 @@ class FontAwesomeBladeServiceProvider extends PackageServiceProvider
 
         // 🔹 Merge INTERNAL config (not publishable)
         $this->mergeConfigFrom(
-            __DIR__.'/../resources/config/internal.php',
+            __DIR__ . '/../resources/config/internal.php',
             'font-awesome-blade'
         );
 
         // 🔹 Register Blade precompiler safely
         $this->callAfterResolving('blade.compiler', function (BladeCompiler $compiler) {
             $compiler->precompiler(
-                fn (string $value) => $this->rewriteFaIconTags($value)
+                fn(string $value) => $this->rewriteFaIconTags($value)
             );
         });
     }
@@ -41,16 +42,27 @@ class FontAwesomeBladeServiceProvider extends PackageServiceProvider
     public function bootingPackage(): void
     {
         // 🔹 Register main component
-        Blade::component('fa', Fa::class);
+        Blade::component('fabi', Fa::class);
 
         // 🔹 Register anonymous components (if any)
         Blade::anonymousComponentPath(
-            __DIR__.'/../resources/views/components'
+            __DIR__ . '/../resources/views/components'
         );
 
         // 🔹 Auto inject middleware into web group
-        $kernel = $this->app->make(Kernel::class);
-        $kernel->appendMiddlewareToGroup('web', InjectFontAwesome::class);
+        if (config('font-awesome-blade-user.auto_inject', true)) {
+            $kernel = $this->app->make(Kernel::class);
+            $group = config('font-awesome-blade-user.inject_group', 'web');
+            $kernel->appendMiddlewareToGroup($group, InjectFontAwesome::class);
+        }
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                DownloadFontAwesomeSvgs::class,
+            ]);
+        }
+
+        Blade::directive('faStyles', fn() => "<?php echo view('font-awesome-blade::fa-styles')->render(); ?>");
     }
 
     private function rewriteFaIconTags(string $value): string
@@ -58,14 +70,14 @@ class FontAwesomeBladeServiceProvider extends PackageServiceProvider
         // Self-closing
         $value = preg_replace_callback(
             '/<x-fa-([a-z0-9\-_]+)(\s[^>]*?)?\s*\/>/i',
-            fn ($m) => '<x-fa icon="'.$m[1].'"'.($m[2] ?? '').' />',
+            fn($m) => '<x-fa icon="' . $m[1] . '"' . ($m[2] ?? '') . ' />',
             $value
         );
 
         // Opening
         $value = preg_replace_callback(
             '/<x-fa-([a-z0-9\-_]+)(\s[^>]*?)?>/i',
-            fn ($m) => '<x-fa icon="'.$m[1].'"'.($m[2] ?? '').'>',
+            fn($m) => '<x-fa icon="' . $m[1] . '"' . ($m[2] ?? '') . '>',
             $value
         );
 

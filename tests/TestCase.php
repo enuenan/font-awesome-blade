@@ -13,7 +13,7 @@ class TestCase extends Orchestra
         parent::setUp();
 
         Factory::guessFactoryNamesUsing(
-            fn (string $modelName) => 'Enuenan\\FontAwesomeBlade\\Database\\Factories\\'.class_basename($modelName).'Factory'
+            fn(string $modelName) => 'Enuenan\\FontAwesomeBlade\\Database\\Factories\\' . class_basename($modelName) . 'Factory'
         );
     }
 
@@ -33,5 +33,15 @@ class TestCase extends Orchestra
             (include $migration->getRealPath())->up();
          }
          */
+    }
+
+    protected function defineEnvironment($app)
+    {
+        // package config defaults
+        $app['config']->set('font-awesome-blade-user.default_family', 'classic');
+        $app['config']->set('font-awesome-blade-user.default_style', 'solid');
+        $app['config']->set('font-awesome-blade-user.allowed_styles', ['solid', 'regular']);
+        $app['config']->set('font-awesome-blade-user.allowed_families', ['classic']);
+        $app['config']->set('font-awesome-blade-user.mode', 'webfonts');
     }
 }

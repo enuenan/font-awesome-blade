@@ -1,6 +1,6 @@
 # Font Awesome Blade Icons for Laravel
 
-A clean and developer-friendly Laravel package that allows you to use Font Awesome icons as Blade components like this:
+A modern, developer-friendly Laravel package that lets you use **Font Awesome icons as Blade components** with zero boilerplate.
 
 ```blade
 <x-fa icon="user" />
@@ -8,29 +8,23 @@ A clean and developer-friendly Laravel package that allows you to use Font Aweso
 <x-fa icon="spinner" spin size="2x" />
 ```
 
-✅ No manual CDN injection  
-✅ No `<x-fa-styles />` required  
-✅ Supports styles, modifiers, and automatic asset loading  
-✅ Built with OOP + DRY principles  
-✅ Structured for future Premium support
-
 ---
 
 ## ✨ Features
 
-- Use Font Awesome icons directly as Blade components
-- Simple syntax: `<x-fa icon="user" />`
-- Supports icon styles (`solid`, `regular`, `brands`, etc.)
-- Supports modifiers (`spin`, `pulse`, `fw`, `size`, `rotate`, `flip`, etc.)
-- Automatically injects required Font Awesome CDN stylesheets
-- Loads only the styles you allow in config
-- Lightweight and framework-native
+- ✅ Blade component syntax
+- ✅ Webfonts mode (classic `<i>` rendering)
+- ✅ SVG mode (inline SVG rendering)
+- ✅ Automatic CSS injection
+- ✅ Configurable allowed styles
+- ✅ Accessibility-friendly by default
+- ✅ Optional local SVG download command
+- ✅ Clean OOP architecture
+- ✅ Future-ready premium support
 
 ---
 
-## 📦 Installation
-
-Install via Composer:
+# 📦 Installation
 
 ```bash
 composer require enuenan/font-awesome-blade
@@ -38,9 +32,9 @@ composer require enuenan/font-awesome-blade
 
 ---
 
-## ⚙️ Configuration
+# ⚙️ Configuration
 
-Publish the user config:
+Publish config:
 
 ```bash
 php artisan vendor:publish --tag="font-awesome-blade-config"
@@ -54,34 +48,79 @@ config/font-awesome-blade-user.php
 
 ---
 
-## 🛠 Configuration Options
-
-Example config file:
+# 🛠 Configuration Options
 
 ```php
 <?php
 
 return [
 
+    /*
+    |--------------------------------------------------------------------------
+    | Rendering Mode
+    |--------------------------------------------------------------------------
+    | webfonts = classic <i class="fa-...">
+    | svg      = inline SVG rendering
+    */
+    'mode' => 'webfonts',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Defaults
+    |--------------------------------------------------------------------------
+    */
     'default_style' => 'solid',
     'default_family' => 'classic',
 
-    // Control which styles are allowed in your project
+    /*
+    |--------------------------------------------------------------------------
+    | Allowed Styles
+    |--------------------------------------------------------------------------
+    */
     'allowed_styles' => [
         'solid',
         'regular',
-        // 'brands'
+        'brands',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Allowed Families
+    |--------------------------------------------------------------------------
+    */
     'allowed_families' => [
         'classic',
-        'sharp'
+        'sharp',
     ],
 
-    // Automatically inject required CSS
+    /*
+    |--------------------------------------------------------------------------
+    | Auto Inject CSS
+    |--------------------------------------------------------------------------
+    */
     'auto_inject' => true,
 
-    // Reserved for Premium features
+    /*
+    |--------------------------------------------------------------------------
+    | SVG Mode Settings
+    |--------------------------------------------------------------------------
+    */
+    'svg' => [
+        'disk' => 'local',
+        'path' => 'vendor/font-awesome-blade/svgs',
+        'cache' => true,
+
+        'download' => [
+            'ref' => '7.x',
+            'styles' => ['brands', 'solid', 'regular'],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Premium (Reserved)
+    |--------------------------------------------------------------------------
+    */
     'premium' => [
         'enabled' => false,
         'license_key' => env('FA_BLADE_LICENSE_KEY'),
@@ -90,22 +129,11 @@ return [
 ];
 ```
 
-### Supported Styles
-
-- `solid`
-- `regular`
-- `brands`
-- `light` _(premium)_
-- `thin` _(premium)_
-- `duotone` _(premium)_
-
-If a style is not allowed, the icon falls back to the default style.
-
 ---
 
-## 🚀 Usage
+# 🚀 Usage
 
-### Basic Icon
+## Basic Icon
 
 ```blade
 <x-fa icon="user" />
@@ -114,29 +142,23 @@ If a style is not allowed, the icon falls back to the default style.
 Renders:
 
 ```html
-<i class="fa-solid fa-user"></i>
+<i class="fa-solid fa-user" aria-hidden="true"></i>
 ```
 
 ---
 
-### Regular Style Icon
+## Styles
 
 ```blade
 <x-fa icon="user" style="regular" />
-```
-
----
-
-### Brand Icons
-
-```blade
 <x-fa icon="github" style="brands" />
-<x-fa icon="facebook" style="brands" />
 ```
+
+If a style is not allowed, it falls back to `default_style`.
 
 ---
 
-## 🎛 Modifiers
+# 🎛 Modifiers
 
 ### Spin
 
@@ -168,7 +190,6 @@ Renders:
 
 ```blade
 <x-fa icon="arrow-up" rotate="90" />
-<x-fa icon="arrow-up" rotate="180" />
 ```
 
 ### Flip
@@ -179,7 +200,7 @@ Renders:
 <x-fa icon="arrow-right" flip="both" />
 ```
 
-### Extra Animations
+### Animations
 
 ```blade
 <x-fa icon="heart" beat />
@@ -190,9 +211,7 @@ Renders:
 
 ---
 
-## 🎨 Custom Classes
-
-You can pass additional Tailwind or CSS classes:
+# 🎨 Custom Classes
 
 ```blade
 <x-fa icon="user" class="text-xl text-blue-600" />
@@ -200,48 +219,147 @@ You can pass additional Tailwind or CSS classes:
 
 ---
 
-## ⚡ Automatic CSS Injection
+# ♿ Accessibility
 
-This package automatically injects required Font Awesome stylesheets into your `<head>`.
+If no label is provided:
 
-You do NOT need to manually include any CDN or component.
-
-Only the styles defined in your `allowed_styles` config will be loaded.
-
-Example:
-
-```php
-'allowed_styles' => ['solid', 'regular']
+```html
+aria-hidden="true"
 ```
 
-This will load:
+If you provide one:
 
-- fontawesome.css
-- solid.css
-- regular.css
+```blade
+<x-fa icon="user" aria-label="User profile" />
+```
 
-It will NOT load brands.css.
+It renders:
 
----
-
-## 🔒 Premium (Coming Soon)
-
-Premium support will include:
-
-- `light`
-- `thin`
-- `duotone`
-- `sharp`
-- Advanced smart loader
-- License validation
-
-The package is structured to support gated features cleanly.
+```html
+<i class="fa-solid fa-user" role="img" aria-label="User profile"></i>
+```
 
 ---
 
-## 🧪 Testing
+# 🖼 SVG Mode (Inline Rendering)
 
-Run tests:
+You can switch to SVG mode globally:
+
+```php
+'mode' => 'svg',
+```
+
+Or per icon:
+
+```blade
+<x-fa icon="user" mode="svg" />
+```
+
+SVG mode renders:
+
+```html
+<svg ...>...</svg>
+```
+
+instead of `<i>` tags.
+
+---
+
+# 📥 Download SVG Icons
+
+To use SVG mode, you need SVG files stored locally.
+
+Run:
+
+```bash
+php artisan fa:download-svgs
+```
+
+This will download official Font Awesome SVGs from:
+
+https://github.com/FortAwesome/Font-Awesome
+
+By default it downloads:
+
+- brands
+- solid
+- regular
+
+They are stored at:
+
+```
+storage/app/vendor/font-awesome-blade/svgs/
+```
+
+---
+
+## Advanced Download Options
+
+Download specific styles:
+
+```bash
+php artisan fa:download-svgs --styles=solid,regular
+```
+
+Force overwrite existing files:
+
+```bash
+php artisan fa:download-svgs --force
+```
+
+Download a specific branch or tag:
+
+```bash
+php artisan fa:download-svgs --ref=7.x
+```
+
+---
+
+# ⚡ Automatic CSS Injection
+
+When `auto_inject` is enabled:
+
+- Required Font Awesome CSS files are automatically injected into `<head>`
+- Only styles listed in `allowed_styles` are loaded
+- No manual CDN setup needed
+
+Disable it:
+
+```php
+'auto_inject' => false,
+```
+
+---
+
+# 🧠 Programmatic Usage
+
+You can generate classes or HTML in PHP:
+
+```php
+use Enuenan\FontAwesomeBlade\FontAwesomeBlade;
+
+$fa = app(FontAwesomeBlade::class);
+
+$classes = $fa->classes('user', 'solid');
+
+$html = $fa->tag('check', [
+    'class' => 'text-green-600',
+    'aria-label' => 'Success',
+]);
+```
+
+Useful for:
+
+- Mailables
+- Notifications
+- Admin panel builders
+- API responses
+
+---
+
+# 🧪 Testing
+
+Run:
 
 ```bash
 composer test
@@ -255,6 +373,20 @@ vendor/bin/pest
 
 ---
 
-## 📄 License
+# 🔒 Premium (Planned)
+
+Premium support will include:
+
+- light
+- thin
+- duotone
+- advanced smart loader
+- license validation
+
+The architecture is designed to support gated features cleanly.
+
+---
+
+# 📄 License
 
 MIT License © Enuenan

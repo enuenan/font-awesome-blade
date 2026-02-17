@@ -13,6 +13,14 @@ class InjectFontAwesome
         /** @var Response $response */
         $response = $next($request);
 
+        if ($response instanceof \Symfony\Component\HttpFoundation\StreamedResponse) {
+            return $response;
+        }
+
+        if ($response instanceof \Symfony\Component\HttpFoundation\BinaryFileResponse) {
+            return $response;
+        }
+
         if (! config('font-awesome-blade-user.auto_inject', true)) {
             return $response;
         }
@@ -24,6 +32,10 @@ class InjectFontAwesome
 
         $html = $response->getContent();
         if (! is_string($html) || $html === '') {
+            return $response;
+        }
+
+        if (!str_contains(strtolower($html), '</head>')) {
             return $response;
         }
 
@@ -89,7 +101,7 @@ class InjectFontAwesome
             }
 
             $tags[] = <<<HTML
-<link defer media="print" onload="this.media='all'" rel="stylesheet" href="{$href}">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="{$href}">
 <noscript><link rel="stylesheet" href="{$href}"></noscript>
 HTML;
         }
@@ -102,7 +114,7 @@ HTML;
 
         $updated = preg_replace(
             '/<\/head>/i',
-            $injectionBlock."\n</head>",
+            $injectionBlock . "\n</head>",
             $html,
             1
         );

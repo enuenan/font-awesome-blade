@@ -23,7 +23,11 @@ class Fa extends Component
         public bool $fade = false,
         public bool $bounce = false,
         public bool $shake = false,
-    ) {}
+        public ?string $mode = null
+
+    ) {
+        //
+    }
 
     public function render()
     {
