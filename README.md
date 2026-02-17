@@ -1,84 +1,260 @@
-# This is my package font-awesome-blade
+# Font Awesome Blade Icons for Laravel
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/enuenan/font-awesome-blade.svg?style=flat-square)](https://packagist.org/packages/enuenan/font-awesome-blade)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/enuenan/font-awesome-blade/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/enuenan/font-awesome-blade/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/enuenan/font-awesome-blade/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/enuenan/font-awesome-blade/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
-[![Total Downloads](https://img.shields.io/packagist/dt/enuenan/font-awesome-blade.svg?style=flat-square)](https://packagist.org/packages/enuenan/font-awesome-blade)
+A clean and developer-friendly Laravel package that allows you to use Font Awesome icons as Blade components like this:
 
-This is where your description should go. Limit it to a paragraph or two. Consider adding a small example.
+```blade
+<x-fa icon="user" />
+<x-fa icon="github" style="brands" />
+<x-fa icon="spinner" spin size="2x" />
+```
 
-## Support us
+✅ No manual CDN injection  
+✅ No `<x-fa-styles />` required  
+✅ Supports styles, modifiers, and automatic asset loading  
+✅ Built with OOP + DRY principles  
+✅ Structured for future Premium support
 
-[<img src="https://github-ads.s3.eu-central-1.amazonaws.com/font-awesome-blade.jpg?t=1" width="419px" />](https://spatie.be/github-ad-click/font-awesome-blade)
+---
 
-We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
+## ✨ Features
 
-We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
+- Use Font Awesome icons directly as Blade components
+- Simple syntax: `<x-fa icon="user" />`
+- Supports icon styles (`solid`, `regular`, `brands`, etc.)
+- Supports modifiers (`spin`, `pulse`, `fw`, `size`, `rotate`, `flip`, etc.)
+- Automatically injects required Font Awesome CDN stylesheets
+- Loads only the styles you allow in config
+- Lightweight and framework-native
 
-## Installation
+---
 
-You can install the package via composer:
+## 📦 Installation
+
+Install via Composer:
 
 ```bash
 composer require enuenan/font-awesome-blade
 ```
 
-You can publish and run the migrations with:
+---
 
-```bash
-php artisan vendor:publish --tag="font-awesome-blade-migrations"
-php artisan migrate
-```
+## ⚙️ Configuration
 
-You can publish the config file with:
+Publish the user config:
 
 ```bash
 php artisan vendor:publish --tag="font-awesome-blade-config"
 ```
 
-This is the contents of the published config file:
+This creates:
+
+```
+config/font-awesome-blade-user.php
+```
+
+---
+
+## 🛠 Configuration Options
+
+Example config file:
 
 ```php
+<?php
+
 return [
+
+    'default_style' => 'solid',
+    'default_family' => 'classic',
+
+    // Control which styles are allowed in your project
+    'allowed_styles' => [
+        'solid',
+        'regular',
+        // 'brands'
+    ],
+
+    'allowed_families' => [
+        'classic',
+        'sharp'
+    ],
+
+    // Automatically inject required CSS
+    'auto_inject' => true,
+
+    // Reserved for Premium features
+    'premium' => [
+        'enabled' => false,
+        'license_key' => env('FA_BLADE_LICENSE_KEY'),
+        'allow_pro_styles' => false,
+    ],
 ];
 ```
 
-Optionally, you can publish the views using
+### Supported Styles
 
-```bash
-php artisan vendor:publish --tag="font-awesome-blade-views"
+- `solid`
+- `regular`
+- `brands`
+- `light` _(premium)_
+- `thin` _(premium)_
+- `duotone` _(premium)_
+
+If a style is not allowed, the icon falls back to the default style.
+
+---
+
+## 🚀 Usage
+
+### Basic Icon
+
+```blade
+<x-fa icon="user" />
 ```
 
-## Usage
+Renders:
+
+```html
+<i class="fa-solid fa-user"></i>
+```
+
+---
+
+### Regular Style Icon
+
+```blade
+<x-fa icon="user" style="regular" />
+```
+
+---
+
+### Brand Icons
+
+```blade
+<x-fa icon="github" style="brands" />
+<x-fa icon="facebook" style="brands" />
+```
+
+---
+
+## 🎛 Modifiers
+
+### Spin
+
+```blade
+<x-fa icon="spinner" spin />
+```
+
+### Pulse
+
+```blade
+<x-fa icon="spinner" pulse />
+```
+
+### Fixed Width
+
+```blade
+<x-fa icon="user" fw />
+```
+
+### Sizes
+
+```blade
+<x-fa icon="user" size="lg" />
+<x-fa icon="user" size="2x" />
+<x-fa icon="user" size="5x" />
+```
+
+### Rotate
+
+```blade
+<x-fa icon="arrow-up" rotate="90" />
+<x-fa icon="arrow-up" rotate="180" />
+```
+
+### Flip
+
+```blade
+<x-fa icon="arrow-right" flip="horizontal" />
+<x-fa icon="arrow-right" flip="vertical" />
+<x-fa icon="arrow-right" flip="both" />
+```
+
+### Extra Animations
+
+```blade
+<x-fa icon="heart" beat />
+<x-fa icon="circle" fade />
+<x-fa icon="bell" shake />
+<x-fa icon="basketball" bounce />
+```
+
+---
+
+## 🎨 Custom Classes
+
+You can pass additional Tailwind or CSS classes:
+
+```blade
+<x-fa icon="user" class="text-xl text-blue-600" />
+```
+
+---
+
+## ⚡ Automatic CSS Injection
+
+This package automatically injects required Font Awesome stylesheets into your `<head>`.
+
+You do NOT need to manually include any CDN or component.
+
+Only the styles defined in your `allowed_styles` config will be loaded.
+
+Example:
 
 ```php
-$fontAwesomeBlade = new Enuenan\FontAwesomeBlade();
-echo $fontAwesomeBlade->echoPhrase('Hello, Enuenan!');
+'allowed_styles' => ['solid', 'regular']
 ```
 
-## Testing
+This will load:
+
+- fontawesome.css
+- solid.css
+- regular.css
+
+It will NOT load brands.css.
+
+---
+
+## 🔒 Premium (Coming Soon)
+
+Premium support will include:
+
+- `light`
+- `thin`
+- `duotone`
+- `sharp`
+- Advanced smart loader
+- License validation
+
+The package is structured to support gated features cleanly.
+
+---
+
+## 🧪 Testing
+
+Run tests:
 
 ```bash
 composer test
 ```
 
-## Changelog
+or
 
-Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
+```bash
+vendor/bin/pest
+```
 
-## Contributing
+---
 
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
+## 📄 License
 
-## Security Vulnerabilities
-
-Please review [our security policy](../../security/policy) on how to report security vulnerabilities.
-
-## Credits
-
-- [enuenan](https://github.com/enuenan)
-- [All Contributors](../../contributors)
-
-## License
-
-The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
+MIT License © Enuenan
