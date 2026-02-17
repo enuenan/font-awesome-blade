@@ -27,11 +27,12 @@ class DownloadFontAwesomeSvgs extends Command
             ? array_values(array_filter(array_map('trim', explode(',', $stylesOpt))))
             : (array) config('font-awesome-blade-user.svg.download.styles', ['brands', 'solid', 'regular']);
 
-        $styles = array_map(fn($s) => strtolower($s), $styles);
+        $styles = array_map(fn ($s) => strtolower($s), $styles);
         $allowed = ['brands', 'solid', 'regular'];
         foreach ($styles as $s) {
-            if (!in_array($s, $allowed, true)) {
+            if (! in_array($s, $allowed, true)) {
                 $this->error("Invalid style: {$s}. Allowed: brands, solid, regular");
+
                 return self::FAILURE;
             }
         }
@@ -41,13 +42,14 @@ class DownloadFontAwesomeSvgs extends Command
         $basePath = trim($basePath, '/');
 
         // Where we will extract locally first (real filesystem path)
-        $tmpDir = storage_path('app/fa-blade-tmp/' . uniqid('fa_', true));
-        if (!is_dir($tmpDir) && !mkdir($tmpDir, 0775, true) && !is_dir($tmpDir)) {
+        $tmpDir = storage_path('app/fa-blade-tmp/'.uniqid('fa_', true));
+        if (! is_dir($tmpDir) && ! mkdir($tmpDir, 0775, true) && ! is_dir($tmpDir)) {
             $this->error("Failed to create temp dir: {$tmpDir}");
+
             return self::FAILURE;
         }
 
-        $zipPath = $tmpDir . '/font-awesome.zip';
+        $zipPath = $tmpDir.'/font-awesome.zip';
 
         // codeload zip for branch/tag/commit
         $zipUrl = "https://codeload.github.com/FortAwesome/Font-Awesome/zip/refs/heads/{$ref}";
@@ -55,65 +57,72 @@ class DownloadFontAwesomeSvgs extends Command
         $this->info("Downloading Font Awesome ({$ref}) zip…");
 
         $ok = $this->downloadZip($zipUrl, $zipPath);
-        if (!$ok) {
+        if (! $ok) {
             $zipUrlTag = "https://codeload.github.com/FortAwesome/Font-Awesome/zip/refs/tags/{$ref}";
-            $this->warn("Heads download failed; trying tags URL…");
+            $this->warn('Heads download failed; trying tags URL…');
             $ok = $this->downloadZip($zipUrlTag, $zipPath);
         }
 
-        if (!$ok) {
+        if (! $ok) {
             $this->error("Failed to download zip from GitHub for ref: {$ref}");
             $this->cleanup($tmpDir);
+
             return self::FAILURE;
         }
 
-        $zip = new ZipArchive();
+        $zip = new ZipArchive;
         if ($zip->open($zipPath) !== true) {
             $this->error("Failed to open zip: {$zipPath}");
             $this->cleanup($tmpDir);
+
             return self::FAILURE;
         }
 
-        $extractDir = $tmpDir . '/extract';
-        if (!is_dir($extractDir) && !mkdir($extractDir, 0775, true) && !is_dir($extractDir)) {
+        $extractDir = $tmpDir.'/extract';
+        if (! is_dir($extractDir) && ! mkdir($extractDir, 0775, true) && ! is_dir($extractDir)) {
             $this->error("Failed to create extract dir: {$extractDir}");
             $zip->close();
             $this->cleanup($tmpDir);
+
             return self::FAILURE;
         }
 
-        $this->info("Extracting zip…");
+        $this->info('Extracting zip…');
         $zip->extractTo($extractDir);
         $zip->close();
 
         // Find the extracted root directory (usually Font-Awesome-7.x)
         $root = $this->findFirstDir($extractDir);
-        if (!$root) {
-            $this->error("Could not locate extracted root folder.");
+        if (! $root) {
+            $this->error('Could not locate extracted root folder.');
             $this->cleanup($tmpDir);
+
             return self::FAILURE;
         }
 
-        $sourceSvgs = $root . '/svgs';
-        if (!is_dir($sourceSvgs)) {
+        $sourceSvgs = $root.'/svgs';
+        if (! is_dir($sourceSvgs)) {
             $this->error("Expected directory not found: {$sourceSvgs}");
             $this->cleanup($tmpDir);
+
             return self::FAILURE;
         }
 
         $fs = Storage::disk($disk);
 
         foreach ($styles as $style) {
-            $from = $sourceSvgs . '/' . $style;
-            if (!is_dir($from)) {
+            $from = $sourceSvgs.'/'.$style;
+            if (! is_dir($from)) {
                 $this->warn("Missing folder in repo: {$from} (skipping)");
+
                 continue;
             }
 
-            $to = $basePath . '/' . $style;
+            $to = $basePath.'/'.$style;
 
-            if (!$this->option('force') && $fs->exists($to)) {
+            if (! $this->option('force') && $fs->exists($to)) {
                 $this->warn("Target exists: {$disk}:{$to} (use --force to overwrite). Skipping {$style}.");
+
                 continue;
             }
 
@@ -140,10 +149,11 @@ class DownloadFontAwesomeSvgs extends Command
     {
         try {
             $res = Http::timeout(120)->retry(2, 500)->get($url);
-            if (!$res->ok()) {
+            if (! $res->ok()) {
                 return false;
             }
             file_put_contents($zipPath, $res->body());
+
             return filesize($zipPath) > 0;
         } catch (\Throwable) {
             return false;
@@ -153,12 +163,19 @@ class DownloadFontAwesomeSvgs extends Command
     private function findFirstDir(string $path): ?string
     {
         $items = scandir($path);
-        if (!$items) return null;
-        foreach ($items as $item) {
-            if ($item === '.' || $item === '..') continue;
-            $full = $path . DIRECTORY_SEPARATOR . $item;
-            if (is_dir($full)) return $full;
+        if (! $items) {
+            return null;
         }
+        foreach ($items as $item) {
+            if ($item === '.' || $item === '..') {
+                continue;
+            }
+            $full = $path.DIRECTORY_SEPARATOR.$item;
+            if (is_dir($full)) {
+                return $full;
+            }
+        }
+
         return null;
     }
 
@@ -172,15 +189,19 @@ class DownloadFontAwesomeSvgs extends Command
 
         foreach ($iterator as $file) {
             /** @var \SplFileInfo $file */
-            if (!$file->isFile()) continue;
+            if (! $file->isFile()) {
+                continue;
+            }
 
-            $rel = str_replace($sourceDir . DIRECTORY_SEPARATOR, '', $file->getPathname());
+            $rel = str_replace($sourceDir.DIRECTORY_SEPARATOR, '', $file->getPathname());
             $rel = str_replace(DIRECTORY_SEPARATOR, '/', $rel);
 
             // only SVG files
-            if (!str_ends_with(strtolower($rel), '.svg')) continue;
+            if (! str_ends_with(strtolower($rel), '.svg')) {
+                continue;
+            }
 
-            $dest = trim($destDir . '/' . $rel, '/');
+            $dest = trim($destDir.'/'.$rel, '/');
             $disk->put($dest, file_get_contents($file->getPathname()));
             $count++;
         }
@@ -190,7 +211,9 @@ class DownloadFontAwesomeSvgs extends Command
 
     private function cleanup(string $dir): void
     {
-        if (!is_dir($dir)) return;
+        if (! is_dir($dir)) {
+            return;
+        }
 
         $it = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),

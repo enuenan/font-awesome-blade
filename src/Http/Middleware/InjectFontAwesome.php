@@ -35,7 +35,7 @@ class InjectFontAwesome
             return $response;
         }
 
-        if (!str_contains(strtolower($html), '</head>')) {
+        if (! str_contains(strtolower($html), '</head>')) {
             return $response;
         }
 
@@ -114,7 +114,7 @@ HTML;
 
         $updated = preg_replace(
             '/<\/head>/i',
-            $injectionBlock . "\n</head>",
+            $injectionBlock."\n</head>",
             $html,
             1
         );

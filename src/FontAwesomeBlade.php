@@ -14,10 +14,10 @@ final class FontAwesomeBlade
     public function tag(string $icon, array $attrs = [], ?string $style = null, ?string $family = null): string
     {
         $class = $this->classes($icon, $style, $family, [], []);
-        $attrs['class'] = trim(($attrs['class'] ?? '') . ' ' . $class);
+        $attrs['class'] = trim(($attrs['class'] ?? '').' '.$class);
 
         $attrStr = collect($attrs)
-            ->map(fn($v, $k) => $v === null ? '' : $k . '="' . e((string) $v) . '"')
+            ->map(fn ($v, $k) => $v === null ? '' : $k.'="'.e((string) $v).'"')
             ->filter()
             ->implode(' ');
 

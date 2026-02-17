@@ -32,7 +32,7 @@ final class ClassBuilder
         }
 
         $allowedFamilies = config('font-awesome-blade-user.allowed_families', []);
-        if (!empty($allowedFamilies) && !in_array($family, $allowedFamilies, true)) {
+        if (! empty($allowedFamilies) && ! in_array($family, $allowedFamilies, true)) {
             $family = config('font-awesome-blade-user.default_family', 'classic');
         }
 
@@ -46,7 +46,7 @@ final class ClassBuilder
         }
 
         $classes[] = $styleMap[$style] ?? 'fa-solid';
-        $classes[] = 'fa-' . $icon;
+        $classes[] = 'fa-'.$icon;
 
         foreach ($this->modifierClasses($modifiers) as $modifierClass) {
             $classes[] = $modifierClass;
@@ -80,31 +80,31 @@ final class ClassBuilder
         ];
 
         foreach ($boolMap as $key => $class) {
-            if (!empty($m[$key])) {
+            if (! empty($m[$key])) {
                 foreach (preg_split('/\s+/', $class) as $c) {
                     $out[] = $c;
                 }
             }
         }
 
-        if (!empty($m['size']) && is_string($m['size'])) {
+        if (! empty($m['size']) && is_string($m['size'])) {
             $size = strtolower(trim($m['size']));
             // allow "2xl" "lg" "sm" etc, and allow "fa-2xl"
             if (preg_match('/^(fa-)?[a-z0-9\-]+$/', $size)) {
-                $out[] = str_starts_with($size, 'fa-') ? $size : 'fa-' . $size;
+                $out[] = str_starts_with($size, 'fa-') ? $size : 'fa-'.$size;
             }
         }
 
-        if (!empty($m['rotate']) && in_array((string) $m['rotate'], ['90', '180', '270'], true)) {
-            $out[] = 'fa-rotate-' . (string) $m['rotate'];
+        if (! empty($m['rotate']) && in_array((string) $m['rotate'], ['90', '180', '270'], true)) {
+            $out[] = 'fa-rotate-'.(string) $m['rotate'];
         }
 
-        if (!empty($m['flip'])) {
+        if (! empty($m['flip'])) {
             $flip = strtolower((string) $m['flip']);
 
             // Allow "horizontal|vertical|both" (modern FA)
             if (in_array($flip, ['horizontal', 'vertical', 'both'], true)) {
-                $out[] = 'fa-flip-' . $flip;
+                $out[] = 'fa-flip-'.$flip;
             }
         }
 

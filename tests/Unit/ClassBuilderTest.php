@@ -55,6 +55,6 @@ it('falls back to default family if disallowed', function () {
 it('throws on invalid icon token', function () {
     $b = app(ClassBuilder::class);
 
-    $fn = fn() => $b->build('user<script>', 'solid', 'classic', [], []);
+    $fn = fn () => $b->build('user<script>', 'solid', 'classic', [], []);
     expect($fn)->toThrow(InvalidArgumentException::class);
 });

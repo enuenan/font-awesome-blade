@@ -2,7 +2,6 @@
 
 namespace Enuenan\FontAwesomeBlade\Support;
 
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 final class SvgIconRenderer
@@ -10,17 +9,19 @@ final class SvgIconRenderer
     public function render(string $style, string $icon, array $attrs = [], ?string $size = null): ?string
     {
         $style = strtolower($style);
-        $icon  = strtolower(str_replace('_', '-', $icon));
+        $icon = strtolower(str_replace('_', '-', $icon));
 
         $disk = config('font-awesome-blade-user.svg.disk', 'local');
         $base = trim(config('font-awesome-blade-user.svg.path', ''), '/');
         $path = "{$base}/{$style}/{$icon}.svg";
 
         $svg = $this->read($disk, $path);
-        if (!$svg) return null;
+        if (! $svg) {
+            return null;
+        }
 
         // If user explicitly sets width/height in attributes, respect it.
-        $hasWidth  = array_key_exists('width', $attrs) && $attrs['width'] !== null && $attrs['width'] !== '';
+        $hasWidth = array_key_exists('width', $attrs) && $attrs['width'] !== null && $attrs['width'] !== '';
         $hasHeight = array_key_exists('height', $attrs) && $attrs['height'] !== null && $attrs['height'] !== '';
 
         // Resolve "size" into CSS units.
@@ -30,10 +31,10 @@ final class SvgIconRenderer
         // If user didn't set width/height explicitly:
         // - if size provided => width/height = resolved
         // - else => default to 1em so Tailwind text-* can scale it
-        if (!$hasWidth) {
+        if (! $hasWidth) {
             $attrs['width'] = $resolved ?: '1em';
         }
-        if (!$hasHeight) {
+        if (! $hasHeight) {
             $attrs['height'] = $resolved ?: '1em';
         }
 
@@ -42,9 +43,10 @@ final class SvgIconRenderer
 
     private function read(string $disk, string $path): ?string
     {
-        if (!Storage::disk($disk)->exists($path)) {
+        if (! Storage::disk($disk)->exists($path)) {
             return null;
         }
+
         return (string) Storage::disk($disk)->get($path);
     }
 
@@ -56,8 +58,12 @@ final class SvgIconRenderer
 
         $attrStr = '';
         foreach ($attrs as $k => $v) {
-            if (!is_string($k) || $k === '') continue;
-            if ($v === null) continue;
+            if (! is_string($k) || $k === '') {
+                continue;
+            }
+            if ($v === null) {
+                continue;
+            }
 
             $val = htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
             $attrStr .= " {$k}=\"{$val}\"";
@@ -74,7 +80,7 @@ final class SvgIconRenderer
         // Inject attributes into the first <svg ...> tag
         $final = preg_replace(
             '/<svg\b([^>]*)>/i',
-            '<svg$1' . $attrStr . '>',
+            '<svg$1'.$attrStr.'>',
             $withXmlns ?: $svg,
             1
         );
@@ -84,7 +90,9 @@ final class SvgIconRenderer
 
     private function resolveSize(?string $size): ?string
     {
-        if (!$size) return null;
+        if (! $size) {
+            return null;
+        }
 
         $size = strtolower(trim($size));
 
@@ -96,10 +104,10 @@ final class SvgIconRenderer
         // Font Awesome-like named sizes
         $map = [
             '2xs' => '0.625em',
-            'xs'  => '0.75em',
-            'sm'  => '0.875em',
-            'lg'  => '1.25em',
-            'xl'  => '1.5em',
+            'xs' => '0.75em',
+            'sm' => '0.875em',
+            'lg' => '1.25em',
+            'xl' => '1.5em',
             '2xl' => '2em',
         ];
 
@@ -109,7 +117,7 @@ final class SvgIconRenderer
 
         // Support "2x", "3x", "10x"
         if (preg_match('/^(\d+)x$/', $size, $m)) {
-            return ((int) $m[1]) . 'em';
+            return ((int) $m[1]).'em';
         }
 
         // Allow direct CSS sizes like 24px, 1.5rem, 50%

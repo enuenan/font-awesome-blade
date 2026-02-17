@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use Enuenan\FontAwesomeBlade\Http\Middleware\InjectFontAwesome;
+use Illuminate\Support\Facades\Route;
 
 beforeEach(function () {
     Route::middleware([InjectFontAwesome::class])->get('/test-page', function () {
