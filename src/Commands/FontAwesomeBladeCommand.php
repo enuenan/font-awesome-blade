@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorName\Skeleton\Commands;
+namespace Enuenan\FontAwesomeBlade\Commands;
 
 use Illuminate\Console\Command;
 
-class SkeletonCommand extends Command
+class FontAwesomeBladeCommand extends Command
 {
-    public $signature = 'skeleton';
+    public $signature = 'font-awesome-blade';
 
     public $description = 'My command';
 
