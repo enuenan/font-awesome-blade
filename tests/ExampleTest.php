@@ -2,7 +2,6 @@
 
 use Enuenan\FontAwesomeBlade\Components\Fa;
 use Enuenan\FontAwesomeBlade\Support\ClassBuilder;
-use Illuminate\View\ComponentAttributeBag;
 
 it('can test', function () {
     expect(true)->toBeTrue();
@@ -44,7 +43,7 @@ it('can use x-fa-user syntax via precompiler', function () {
     // Simulate the self-closing tag replacement
     $output = preg_replace_callback(
         '/<x-fa-([a-zA-Z0-9\-_]+)(\s[^>]*?)?\s*\/>/i',
-        fn($m) => '<x-fa icon="' . $m[1] . '"' . ($m[2] ?? '') . ' />',
+        fn ($m) => '<x-fa icon="'.$m[1].'"'.($m[2] ?? '').' />',
         $input
     );
 

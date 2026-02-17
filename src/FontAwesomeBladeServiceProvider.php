@@ -26,14 +26,14 @@ class FontAwesomeBladeServiceProvider extends PackageServiceProvider
 
         // 🔹 Merge INTERNAL config (not publishable)
         $this->mergeConfigFrom(
-            __DIR__ . '/../resources/config/internal.php',
+            __DIR__.'/../resources/config/internal.php',
             'font-awesome-blade'
         );
 
         // 🔹 Register Blade precompiler safely
         $this->callAfterResolving('blade.compiler', function (BladeCompiler $compiler) {
             $compiler->precompiler(
-                fn(string $value) => $this->rewriteFaIconTags($value)
+                fn (string $value) => $this->rewriteFaIconTags($value)
             );
         });
     }
@@ -45,7 +45,7 @@ class FontAwesomeBladeServiceProvider extends PackageServiceProvider
 
         // 🔹 Register anonymous components (if any)
         Blade::anonymousComponentPath(
-            __DIR__ . '/../resources/views/components'
+            __DIR__.'/../resources/views/components'
         );
 
         // 🔹 Auto inject middleware into web group
@@ -58,14 +58,14 @@ class FontAwesomeBladeServiceProvider extends PackageServiceProvider
         // Self-closing
         $value = preg_replace_callback(
             '/<x-fa-([a-z0-9\-_]+)(\s[^>]*?)?\s*\/>/i',
-            fn($m) => '<x-fa icon="' . $m[1] . '"' . ($m[2] ?? '') . ' />',
+            fn ($m) => '<x-fa icon="'.$m[1].'"'.($m[2] ?? '').' />',
             $value
         );
 
         // Opening
         $value = preg_replace_callback(
             '/<x-fa-([a-z0-9\-_]+)(\s[^>]*?)?>/i',
-            fn($m) => '<x-fa icon="' . $m[1] . '"' . ($m[2] ?? '') . '>',
+            fn ($m) => '<x-fa icon="'.$m[1].'"'.($m[2] ?? '').'>',
             $value
         );
 

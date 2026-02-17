@@ -2,9 +2,9 @@
 
 namespace Enuenan\FontAwesomeBlade\Tests;
 
+use Enuenan\FontAwesomeBlade\FontAwesomeBladeServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Orchestra\Testbench\TestCase as Orchestra;
-use Enuenan\FontAwesomeBlade\FontAwesomeBladeServiceProvider;
 
 class TestCase extends Orchestra
 {

@@ -13,23 +13,23 @@ class InjectFontAwesome
         /** @var Response $response */
         $response = $next($request);
 
-        if (!config('font-awesome-blade-user.auto_inject', true)) {
+        if (! config('font-awesome-blade-user.auto_inject', true)) {
             return $response;
         }
 
         $contentType = (string) $response->headers->get('Content-Type', '');
-        if (!str_contains($contentType, 'text/html')) {
+        if (! str_contains($contentType, 'text/html')) {
             return $response;
         }
 
         $html = $response->getContent();
-        if (!is_string($html) || $html === '') {
+        if (! is_string($html) || $html === '') {
             return $response;
         }
 
         // User allowed styles (e.g. ['solid','regular'])
         $allowedStyles = config('font-awesome-blade-user.allowed_styles', []);
-        if (!is_array($allowedStyles)) {
+        if (! is_array($allowedStyles)) {
             $allowedStyles = [];
         }
 
@@ -38,7 +38,7 @@ class InjectFontAwesome
         $cdnBaseKeys = config('font-awesome-blade.cdn_base', ['fontawesome']);
         $cdnByStyle = config('font-awesome-blade.cdn_by_style', []);
 
-        if (!is_array($cdn) || empty($cdn)) {
+        if (! is_array($cdn) || empty($cdn)) {
             return $response;
         }
 
@@ -54,12 +54,12 @@ class InjectFontAwesome
 
         // Load style-specific CSS for allowed styles
         foreach ($allowedStyles as $style) {
-            if (!is_string($style) || $style === '') {
+            if (! is_string($style) || $style === '') {
                 continue;
             }
 
             $neededKeys = $cdnByStyle[$style] ?? [];
-            if (!is_array($neededKeys)) {
+            if (! is_array($neededKeys)) {
                 continue;
             }
 
@@ -79,7 +79,7 @@ class InjectFontAwesome
         foreach ($keysToLoad as $key) {
             $href = $cdn[$key] ?? null;
 
-            if (!is_string($href) || trim($href) === '') {
+            if (! is_string($href) || trim($href) === '') {
                 continue;
             }
 
@@ -102,7 +102,7 @@ HTML;
 
         $updated = preg_replace(
             '/<\/head>/i',
-            $injectionBlock . "\n</head>",
+            $injectionBlock."\n</head>",
             $html,
             1
         );

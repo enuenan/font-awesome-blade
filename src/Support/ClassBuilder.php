@@ -14,7 +14,7 @@ final class ClassBuilder
         array $modifiers = []
     ): string {
 
-        if (!$this->isSafeToken($icon)) {
+        if (! $this->isSafeToken($icon)) {
             throw new InvalidArgumentException("Invalid icon name: {$icon}");
         }
 
@@ -24,7 +24,7 @@ final class ClassBuilder
 
         // 🔹 Enforce allowed styles
         $allowedStyles = config('font-awesome-blade-user.allowed_styles', []);
-        if (!empty($allowedStyles) && !in_array($style, $allowedStyles, true)) {
+        if (! empty($allowedStyles) && ! in_array($style, $allowedStyles, true)) {
             $style = config('font-awesome-blade-user.default_style', 'solid');
         }
 
@@ -33,12 +33,12 @@ final class ClassBuilder
 
         $classes = [];
 
-        if (!empty($familyMap[$family])) {
+        if (! empty($familyMap[$family])) {
             $classes[] = $familyMap[$family];
         }
 
         $classes[] = $styleMap[$style] ?? 'fa-solid';
-        $classes[] = 'fa-' . $icon;
+        $classes[] = 'fa-'.$icon;
 
         foreach ($this->modifierClasses($modifiers) as $modifierClass) {
             $classes[] = $modifierClass;
@@ -58,36 +58,36 @@ final class ClassBuilder
         $out = [];
 
         $boolMap = [
-            'spin'   => 'fa-spin',
-            'spin-reverse'   => 'fa-spin fa-spin-reverse',
-            'spin-pulse'   => 'fa-pulse',
-            'pulse'  => 'fa-pulse',
-            'fw'     => 'fa-fw',
-            'beat'   => 'fa-beat',
+            'spin' => 'fa-spin',
+            'spin-reverse' => 'fa-spin fa-spin-reverse',
+            'spin-pulse' => 'fa-pulse',
+            'pulse' => 'fa-pulse',
+            'fw' => 'fa-fw',
+            'beat' => 'fa-beat',
             'beat-fade' => 'fa-beat-fade',
-            'fade'   => 'fa-fade',
+            'fade' => 'fa-fade',
             'bounce' => 'fa-bounce',
-            'shake'  => 'fa-shake',
-            'flip'  => 'fa-flip',
+            'shake' => 'fa-shake',
+            'flip' => 'fa-flip',
         ];
 
         foreach ($boolMap as $key => $class) {
-            if (!empty($m[$key])) {
+            if (! empty($m[$key])) {
                 $out[] = $class;
             }
         }
 
-        if (!empty($m['size']) && $this->isSafeToken($m['size'])) {
+        if (! empty($m['size']) && $this->isSafeToken($m['size'])) {
             $size = strtolower($m['size']);
-            $out[] = str_starts_with($size, 'fa-') ? $size : 'fa-' . $size;
+            $out[] = str_starts_with($size, 'fa-') ? $size : 'fa-'.$size;
         }
 
-        if (!empty($m['rotate']) && in_array($m['rotate'], ['90', '180', '270'], true)) {
-            $out[] = 'fa-rotate-' . $m['rotate'];
+        if (! empty($m['rotate']) && in_array($m['rotate'], ['90', '180', '270'], true)) {
+            $out[] = 'fa-rotate-'.$m['rotate'];
         }
 
-        if (!empty($m['flip']) && in_array($m['flip'], ['horizontal', 'vertical', 'both'], true)) {
-            $out[] = 'fa-flip-' . $m['flip'];
+        if (! empty($m['flip']) && in_array($m['flip'], ['horizontal', 'vertical', 'both'], true)) {
+            $out[] = 'fa-flip-'.$m['flip'];
         }
 
         return $out;
