@@ -19,8 +19,6 @@ A modern, developer-friendly Laravel package that lets you use **Font Awesome ic
 - ✅ Configurable allowed styles
 - ✅ Accessibility-friendly by default
 - ✅ Optional local SVG download command
-- ✅ Clean OOP architecture
-- ✅ Future-ready premium support
 
 ---
 
@@ -373,15 +371,6 @@ vendor/bin/pest
 
 ---
 
-# 🔒 Premium (Planned)
-
-Premium support will include:
-
-- light
-- thin
-- duotone
-- advanced smart loader
-- license validation
 
 The architecture is designed to support gated features cleanly.
 
